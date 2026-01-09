@@ -1,0 +1,7 @@
+{
+  "name": "Omnisocial",
+  "description": "An AI-powered content engineering suite for cross-platform analytics and strategic planning.",
+  "requestFramePermissions": [
+    "microphone"
+  ]
+}
