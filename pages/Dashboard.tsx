@@ -47,7 +47,7 @@ const Dashboard: React.FC = () => {
     <div className="p-8 space-y-8">
       <header className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
         <div>
-          <h1 className="text-3xl font-black">Executive Command Center</h1>
+          <h1 className="text-3xl font-black">Unified Dashboard</h1>
           <p className="text-gray-500">Global engineering metrics across linked nodes.</p>
         </div>
         <div className="flex items-center gap-3 bg-white/5 px-4 py-2 rounded-xl border border-white/10">

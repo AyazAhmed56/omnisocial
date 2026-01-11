@@ -40,7 +40,7 @@ const Assistant: React.FC = () => {
     <div className="h-full max-h-[calc(100vh-40px)] flex flex-col p-6 gap-4">
       <header className="flex justify-between items-center shrink-0">
         <div>
-          <h1 className="text-3xl font-black">AI Concierge</h1>
+          <h1 className="text-3xl font-black">AI Assistant</h1>
           <p className="text-gray-500 text-sm">Neural Language Query (NLQ) interface.</p>
         </div>
         <div className="flex gap-2">

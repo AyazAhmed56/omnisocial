@@ -50,7 +50,7 @@ const Onboarding: React.FC = () => {
       <div className="max-w-6xl mx-auto">
         <header className="flex justify-between items-end mb-12">
           <div>
-            <h1 className="text-4xl font-black mb-2 tracking-tight">Source Integration</h1>
+            <h1 className="text-4xl font-black mb-2 tracking-tight">Social Media Integration</h1>
             <p className="text-gray-500">Link your cross-platform handlers to begin metadata extraction.</p>
           </div>
           <button 

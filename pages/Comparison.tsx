@@ -16,7 +16,7 @@ const Comparison: React.FC = () => {
   return (
     <div className="p-8 space-y-8">
       <header>
-        <h1 className="text-3xl font-black tracking-tight">Content Format Duel</h1>
+        <h1 className="text-3xl font-black tracking-tight">Cross-Format Comparison</h1>
         <p className="text-gray-500">Intra-platform format normalization & head-to-head benchmarking.</p>
       </header>
 

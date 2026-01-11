@@ -90,7 +90,7 @@ const Sources: React.FC = () => {
   return (
     <div className="p-8 space-y-8">
       <header>
-        <h1 className="text-4xl font-black mb-2 tracking-tight">Source Integration</h1>
+        <h1 className="text-4xl font-black mb-2 tracking-tight">Social Media Integration</h1>
         <p className="text-gray-500">Link your cross-platform handlers to begin metadata extraction clusters.</p>
       </header>
 
