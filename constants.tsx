@@ -26,10 +26,10 @@ export const PLATFORMS: Platform[] = [
 export const NAV_ITEMS = [
   { path: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
   { path: '/sources', label: 'Social Media', icon: Link },
-  { path: '/comparison', label: 'Comparison', icon: Layers },
-  { path: '/patterns', label: 'Analysis Lab', icon: BarChart2 },
-  { path: '/planning', label: 'Strategic Planner', icon: Target },
-  { path: '/assistant', label: 'AI Assistant', icon: MessageCircle },
+  { path: '/comparison', label: 'Format Duel', icon: Layers },
+  { path: '/patterns', label: 'Performance', icon: BarChart2 },
+  { path: '/planning', label: 'Recommendations', icon: Target },
+  { path: '/assistant', label: 'AI Concierge', icon: MessageCircle },
   { path: '/voice', label: 'Voice Agent', icon: Mic },
   { path: '/reports', label: 'Reporting Studio', icon: FileText },
 ];
