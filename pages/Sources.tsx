@@ -33,10 +33,10 @@ const Sources: React.FC = () => {
 
   const getPlatformLabel = (id: string) => {
     switch(id) {
-      case 'youtube': return 'Youtube Handle';
-      case 'instagram': return 'Instagram Handle';
-      case 'linkedin': return 'LinkedIn URL';
-      default: return 'Identity ID/Handle';
+      case 'youtube': return 'Youtube Handle (eg. @ayazsidiqui)';
+      case 'instagram': return 'Instagram Handle (eg. @ayazsidiqui)';
+      case 'linkedin': return 'LinkedIn Profile (eg. ayaz-sidiqui)';
+      default: return 'Social Handle (eg. @ayazsidiqui)';
     }
   };
 
@@ -104,7 +104,7 @@ const Sources: React.FC = () => {
               {platform.scanning ? (
                 <div className="flex flex-col items-center justify-center h-full py-8">
                   <RefreshCw className="w-10 h-10 text-cyan-400 animate-spin mb-4" />
-                  <p className="text-xs text-cyan-400 font-mono">SCANNING NODES...</p>
+                  <p className="text-xs text-cyan-400 font-mono">SCANNING METADATA...</p>
                 </div>
               ) : platform.isSynced ? (
                 <div className="flex flex-col items-center py-4 w-full">
@@ -115,7 +115,7 @@ const Sources: React.FC = () => {
                     onClick={(e) => { e.stopPropagation(); handleDisconnect(platform.id); }}
                     className="flex items-center gap-2 text-[10px] text-red-500/50 hover:text-red-500 transition-colors uppercase font-bold"
                   >
-                    <Trash2 className="w-3 h-3" /> Disconnect Node
+                    <Trash2 className="w-3 h-3" /> Disconnect Channel
                   </button>
                 </div>
               ) : (
@@ -124,14 +124,14 @@ const Sources: React.FC = () => {
                     {getIcon(platform.icon, platform.color)}
                   </div>
                   <span className="font-bold text-gray-300">{platform.name}</span>
-                  <button className="text-xs text-gray-500 border border-white/10 px-3 py-1 rounded-full group-hover:border-white/30">Connect Node</button>
+                  <button className="text-xs text-gray-500 border border-white/10 px-3 py-1 rounded-full group-hover:border-white/30">Connect Social Media</button>
                 </>
               )}
             </GlassCard>
 
             {/* Dropdown Form */}
             {activePlatform === platform.id && (
-              <div className="absolute top-full left-0 w-full mt-2 z-20 glass-card p-4 rounded-2xl shadow-2xl border border-cyan-500/50">
+              <div className="absolute top-full left-0 w-full mt-2 z-20 glass-card p-4 rounded-2xl shadow-2xl border border-cyan-500/50 animate-fade-in">
                 <p className="text-xs text-gray-400 mb-3 uppercase tracking-widest font-bold">Identity Handshake</p>
                 <input 
                   autoFocus
@@ -144,13 +144,13 @@ const Sources: React.FC = () => {
                 <div className="flex gap-2">
                   <button 
                     onClick={() => handleSync(platform.id)}
-                    className="flex-1 bg-cyan-500 text-black text-xs font-bold py-2 rounded-lg"
+                    className="flex-1 bg-cyan-500 text-black text-xs font-bold py-2 rounded-lg hover:bg-cyan-400 transition-all"
                   >
-                    Confirm Sync
+                    Connect
                   </button>
                   <button 
                     onClick={() => setActivePlatform(null)}
-                    className="px-3 py-2 border border-white/10 text-xs rounded-lg text-gray-400"
+                    className="px-3 py-2 border border-white/10 text-xs rounded-lg text-gray-400 hover:text-white transition-all"
                   >
                     Cancel
                   </button>

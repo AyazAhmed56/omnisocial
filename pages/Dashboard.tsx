@@ -26,8 +26,8 @@ const Dashboard: React.FC = () => {
     }
   }, []);
 
-  const getPlatformIcon = (iconName: string, color: string) => {
-    const props = { className: `w-5 h-5`, style: { color } };
+  const getPlatformIcon = (iconName: string, color: string, className = "w-5 h-5") => {
+    const props = { className, style: { color } };
     switch(iconName) {
       case 'Youtube': return <Youtube {...props} />;
       case 'Instagram': return <Instagram {...props} />;
@@ -41,6 +41,17 @@ const Dashboard: React.FC = () => {
       case 'ShoppingCart': return <ShoppingCart {...props} />;
       default: return null;
     }
+  };
+
+  // Mock metric generator for active platforms
+  const getMockMetrics = (id: string) => {
+    const seed = id.length;
+    return {
+      likes: `${(seed * 12).toFixed(0)}K`,
+      viewers: `${(seed * 0.4).toFixed(1)}M`,
+      engagement: `${(seed * 1.5 + 2).toFixed(1)}%`,
+      trend: seed % 2 === 0 ? 'up' : 'down'
+    };
   };
 
   return (
@@ -81,54 +92,67 @@ const Dashboard: React.FC = () => {
         </div>
       </GlassCard>
 
-      {/* NEW: Platform Performance Matrix Section */}
+      {/* Dynamic: Platform Performance Matrix Section */}
       <section className="space-y-4">
         <h2 className="text-xl font-bold flex items-center gap-2">
           <Target className="w-5 h-5 text-cyan-400" /> Platform Engineering Matrix
         </h2>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {[
-            { name: 'YouTube', icon: Youtube, color: '#FF0000', likes: '142K', viewers: '2.8M', engagement: '8.4%', trend: 'up' },
-            { name: 'Instagram', icon: Instagram, color: '#E4405F', likes: '89K', viewers: '1.2M', engagement: '12.1%', trend: 'up' },
-            { name: 'LinkedIn', icon: Linkedin, color: '#0077B5', likes: '12K', viewers: '450K', engagement: '5.2%', trend: 'down' },
-          ].map((item, idx) => (
-            <GlassCard key={idx} className="relative group hover:neon-border-cyan transition-all">
-              <div className="flex items-center justify-between mb-4">
-                <div className="flex items-center gap-2">
-                  <item.icon className="w-6 h-6" style={{ color: item.color }} />
-                  <span className="font-bold text-lg">{item.name}</span>
-                </div>
-                <div className={`p-1 rounded bg-white/5 ${item.trend === 'up' ? 'text-green-400' : 'text-red-400'}`}>
-                  {item.trend === 'up' ? <ArrowUpRight className="w-4 h-4" /> : <ArrowDownRight className="w-4 h-4" />}
-                </div>
-              </div>
-              
-              <div className="grid grid-cols-3 gap-2 mb-6">
-                <div className="text-center">
-                  <p className="text-[10px] text-gray-500 uppercase">Likes</p>
-                  <p className="text-sm font-bold">{item.likes}</p>
-                </div>
-                <div className="text-center border-x border-white/10 px-2">
-                  <p className="text-[10px] text-gray-500 uppercase">Viewers</p>
-                  <p className="text-sm font-bold">{item.viewers}</p>
-                </div>
-                <div className="text-center">
-                  <p className="text-[10px] text-gray-500 uppercase">Eng. Rate</p>
-                  <p className="text-sm font-bold text-cyan-400">{item.engagement}</p>
-                </div>
-              </div>
+        {syncedPlatforms.length > 0 ? (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {syncedPlatforms.map((platform) => {
+              const metrics = getMockMetrics(platform.id);
+              return (
+                <GlassCard key={platform.id} className="relative group hover:neon-border-cyan transition-all">
+                  <div className="flex items-center justify-between mb-4">
+                    <div className="flex items-center gap-2">
+                      {getPlatformIcon(platform.icon, platform.color, "w-6 h-6")}
+                      <span className="font-bold text-lg">{platform.name}</span>
+                    </div>
+                    <div className={`p-1 rounded bg-white/5 ${metrics.trend === 'up' ? 'text-green-400' : 'text-red-400'}`}>
+                      {metrics.trend === 'up' ? <ArrowUpRight className="w-4 h-4" /> : <ArrowDownRight className="w-4 h-4" />}
+                    </div>
+                  </div>
+                  
+                  <div className="grid grid-cols-3 gap-2 mb-6">
+                    <div className="text-center">
+                      <p className="text-[10px] text-gray-500 uppercase">Likes</p>
+                      <p className="text-sm font-bold">{metrics.likes}</p>
+                    </div>
+                    <div className="text-center border-x border-white/10 px-2">
+                      <p className="text-[10px] text-gray-500 uppercase">Viewers</p>
+                      <p className="text-sm font-bold">{metrics.viewers}</p>
+                    </div>
+                    <div className="text-center">
+                      <p className="text-[10px] text-gray-500 uppercase">Eng. Rate</p>
+                      <p className="text-sm font-bold text-cyan-400">{metrics.engagement}</p>
+                    </div>
+                  </div>
 
-              <div className="flex justify-end pt-2 border-t border-white/5">
-                <button 
-                  onClick={() => navigate('/comparison')}
-                  className="flex items-center gap-1 text-[10px] font-bold text-gray-400 hover:text-cyan-400 transition-colors"
-                >
-                  VIEW DETAILS <ArrowRight className="w-3 h-3" />
-                </button>
-              </div>
-            </GlassCard>
-          ))}
-        </div>
+                  <div className="flex justify-end pt-2 border-t border-white/5">
+                    <button 
+                      onClick={() => navigate(`/platform/${platform.id}`)}
+                      className="flex items-center gap-1 text-[10px] font-bold text-gray-400 hover:text-cyan-400 transition-colors"
+                    >
+                      VIEW DETAILS <ArrowRight className="w-3 h-3" />
+                    </button>
+                  </div>
+                </GlassCard>
+              );
+            })}
+          </div>
+        ) : (
+          <GlassCard className="py-12 flex flex-col items-center justify-center text-center">
+            <Database className="w-12 h-12 text-gray-700 mb-4" />
+            <h3 className="text-gray-400 font-bold">No Engineering Nodes Linked</h3>
+            <p className="text-sm text-gray-600 mb-6">Sync your social accounts in the Sources tab to see real-time performance matrix.</p>
+            <button 
+              onClick={() => navigate('/sources')}
+              className="bg-white/5 border border-white/10 px-6 py-2 rounded-xl text-xs font-bold hover:bg-white/10"
+            >
+              Go to Sources
+            </button>
+          </GlassCard>
+        )}
       </section>
 
       {/* KPI Cards */}
@@ -159,7 +183,6 @@ const Dashboard: React.FC = () => {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        {/* Main Chart */}
         <GlassCard className="lg:col-span-2 h-[450px]">
           <h3 className="text-xl font-bold mb-6">Aggregate Velocity Analysis</h3>
           <div className="w-full h-full pb-8">
@@ -189,11 +212,9 @@ const Dashboard: React.FC = () => {
           </div>
         </GlassCard>
 
-        {/* Supabase Storage Visual */}
         <GlassCard className="lg:col-span-1">
           <h3 className="text-xl font-bold mb-6">Storage Infrastructure</h3>
           <p className="text-xs text-gray-500 mb-6 uppercase tracking-widest">Supabase Architecture Cluster</p>
-          
           <div className="space-y-6">
             {STORAGE_BUCKETS.map((bucket, idx) => (
               <div key={idx} className="space-y-2">
@@ -212,16 +233,6 @@ const Dashboard: React.FC = () => {
                 </div>
               </div>
             ))}
-          </div>
-
-          <div className="mt-8 p-4 bg-cyan-500/5 border border-cyan-500/20 rounded-2xl flex items-center gap-4">
-            <div className="w-10 h-10 rounded-full bg-cyan-500/20 flex items-center justify-center">
-              <Database className="w-5 h-5 text-cyan-400" />
-            </div>
-            <div>
-              <p className="text-xs font-bold text-cyan-400">VECTOR EMBEDDINGS</p>
-              <p className="text-[10px] text-gray-500 font-mono uppercase">Optimized for search retrieval</p>
-            </div>
           </div>
         </GlassCard>
       </div>

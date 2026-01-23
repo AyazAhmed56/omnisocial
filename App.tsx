@@ -13,6 +13,7 @@ import Planning from './pages/Planning';
 import Assistant from './pages/Assistant';
 import Voice from './pages/Voice';
 import Reports from './pages/Reports';
+import PlatformDetail from './pages/PlatformDetail';
 
 const AppContent: React.FC = () => {
   const location = useLocation();
@@ -55,6 +56,7 @@ const AppContent: React.FC = () => {
           <Route path="/onboarding" element={<Sources />} />
           <Route path="/sources" element={<Sources />} />
           <Route path="/dashboard" element={<Dashboard />} />
+          <Route path="/platform/:id" element={<PlatformDetail />} />
           <Route path="/comparison" element={<Comparison />} />
           <Route path="/patterns" element={<Patterns />} />
           <Route path="/planning" element={<Planning />} />

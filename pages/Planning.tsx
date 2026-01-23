@@ -1,6 +1,6 @@
 
 import React from 'react';
-import { Target, TrendingUp, Zap, AlertCircle, Focus, PlusCircle, MinusCircle, Scale, Calendar, Info, Clock, Sparkles } from 'lucide-react';
+import { Target, TrendingUp, Zap, AlertCircle, Focus, PlusCircle, MinusCircle, Scale, Calendar, Info, Clock, Sparkles, CheckCircle2, Circle } from 'lucide-react';
 import GlassCard from '../components/GlassCard';
 
 interface RecommendationCardProps {
@@ -44,13 +44,14 @@ const RecommendationCard: React.FC<RecommendationCardProps> = ({ icon, text, rea
 };
 
 const Planning: React.FC = () => {
-  // Mock data for the 14-day heatmap
+  const days = ['MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT', 'SUN'];
+  
   const heatmapData = Array.from({ length: 14 }, (_, i) => {
     const day = i + 1;
-    // Patterns suggest Tuesdays/Thursdays/Sundays are high engagement
     const isPeak = [2, 4, 7, 9, 11, 14].includes(day);
     const score = isPeak ? Math.floor(Math.random() * 20) + 80 : Math.floor(Math.random() * 30) + 40;
-    return { day, isPeak, score };
+    const isComplete = day <= 4; // Mock completed streak
+    return { day, isPeak, score, isComplete, dayOfWeek: days[i % 7] };
   });
 
   return (
@@ -107,11 +108,10 @@ const Planning: React.FC = () => {
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          {/* Main Planning Table */}
           <GlassCard className="lg:col-span-2 space-y-6 overflow-hidden">
             <div className="flex justify-between items-center border-b border-white/5 pb-4">
               <div>
-                <h3 className="text-xl font-black">Instagram Strategic Plan</h3>
+                <h3 className="text-xl font-black">Strategic Execution Matrix</h3>
                 <p className="text-xs text-gray-500 uppercase font-mono tracking-widest">Cycle: 14-Day Allocation</p>
               </div>
               <div className="text-right">
@@ -131,9 +131,9 @@ const Planning: React.FC = () => {
                 </thead>
                 <tbody className="text-sm">
                   {[
-                    { format: 'Reels', suggested: 6, percent: 60, color: 'bg-cyan-500' },
-                    { format: 'Carousels', suggested: 3, percent: 30, color: 'bg-purple-500' },
-                    { format: 'Static', suggested: 1, percent: 10, color: 'bg-gray-700' },
+                    { format: 'Reels / Shorts', suggested: 6, percent: 60, color: 'bg-cyan-500' },
+                    { format: 'Carousels / Documents', suggested: 3, percent: 30, color: 'bg-purple-500' },
+                    { format: 'Static / Updates', suggested: 1, percent: 10, color: 'bg-gray-700' },
                   ].map((row, idx) => (
                     <tr key={idx} className="border-b border-white/5 hover:bg-white/5 transition-colors">
                       <td className="py-5 font-bold">{row.format}</td>
@@ -158,22 +158,19 @@ const Planning: React.FC = () => {
                 <div>
                   <h4 className="text-xs font-bold text-gray-300 uppercase mb-1">Plan Explanation</h4>
                   <p className="text-xs text-gray-500 leading-relaxed">
-                    This plan balances high-reach (Reels) and high-engagement (Carousels) formats based on recent performance patterns. 
-                    Allocation favors Reels to capitalize on the rising trend detected in top-of-funnel reach.
+                    Plan optimizes reach-per-node efficiency by leveraging peak historical engagement windows detected in Section C.
                   </p>
                 </div>
               </div>
             </div>
           </GlassCard>
 
-          {/* ROI & Trends Sidebar */}
           <div className="space-y-6">
             <GlassCard variant="cyan" className="space-y-6">
                <div className="flex items-center gap-2 mb-2">
                  <TrendingUp className="w-5 h-5 text-cyan-400" />
                  <h3 className="font-bold uppercase text-xs tracking-widest">ROI Forecaster</h3>
                </div>
-               
                <div className="space-y-1">
                  <p className="text-[10px] text-gray-500 uppercase font-black">Projected Delta</p>
                  <div className="flex items-end gap-2">
@@ -181,20 +178,7 @@ const Planning: React.FC = () => {
                    <p className="text-[10px] text-green-400 font-bold uppercase mb-2">Efficiency</p>
                  </div>
                </div>
-
-               <p className="text-xs text-gray-400 leading-relaxed italic">
-                 "Applying the suggested allocation strategy is projected to optimize reach-per-post efficiency by 14% based on past format performance."
-               </p>
-
-               <div className="p-4 bg-black/20 rounded-xl border border-white/5 space-y-4">
-                  <div className="flex justify-between items-center text-[10px] uppercase font-bold text-gray-500">
-                    <span>Reach Prediction</span>
-                    <span className="text-cyan-400">Moderate Confidence</span>
-                  </div>
-                  <div className="w-full h-1 bg-white/10 rounded-full overflow-hidden">
-                    <div className="w-[65%] h-full bg-cyan-500 shadow-[0_0_10px_rgba(34,211,238,0.5)]" />
-                  </div>
-               </div>
+               <p className="text-xs text-gray-400 leading-relaxed italic">"Applying the suggested allocation strategy is projected to optimize reach performance based on format duel patterns."</p>
             </GlassCard>
 
             <GlassCard className="border-yellow-500/20 bg-yellow-500/5">
@@ -203,7 +187,7 @@ const Planning: React.FC = () => {
                 <div className="space-y-1">
                   <h4 className="text-xs font-black text-yellow-500 uppercase">Strategic Alert</h4>
                   <p className="text-[10px] text-yellow-500/70 leading-relaxed uppercase font-bold">
-                    Detected saturation in 'Productivity' tags. Suggest pivoting to 'Workflow Engineering' for the upcoming 7-day cycle.
+                    Detected saturation in 'Productivity' tags. Suggest pivoting to 'Workflow Engineering'.
                   </p>
                 </div>
               </div>
@@ -212,87 +196,105 @@ const Planning: React.FC = () => {
         </div>
       </section>
 
-      {/* SECTION C: 14-DAY DISTRIBUTION HEATMAP */}
+      {/* SECTION C: 14-DAY TACTICAL CALENDAR (STREAK VIEW) */}
       <section className="space-y-6">
         <div className="flex items-center gap-2">
           <Clock className="w-5 h-5 text-green-400" />
-          <h2 className="text-xl font-bold uppercase tracking-widest text-gray-400">Section C: Temporal Distribution Forecast</h2>
+          <h2 className="text-xl font-bold uppercase tracking-widest text-gray-400">Section C: Daily Streak Tracker</h2>
         </div>
 
-        <GlassCard className="space-y-8">
-          <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+        <GlassCard className="p-0 overflow-hidden border-white/10">
+          <div className="p-6 bg-white/[0.02] border-b border-white/5 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
             <div>
-              <h3 className="text-xl font-bold">14-Day Velocity Map</h3>
-              <p className="text-sm text-gray-500">Predictive distribution of posting density based on historical peak engagement patterns.</p>
+              <h3 className="text-xl font-bold">Strategy Execution Streak</h3>
+              <p className="text-xs text-gray-500 mt-1">Maintain your engagement velocity by syncing high-effort content with peak days.</p>
             </div>
-            <div className="flex items-center gap-6">
-              <div className="flex items-center gap-2">
-                <div className="w-3 h-3 rounded-full bg-cyan-500" />
-                <span className="text-[10px] text-gray-400 uppercase font-bold">Peak Cluster</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <div className="w-3 h-3 rounded-full bg-white/10" />
-                <span className="text-[10px] text-gray-400 uppercase font-bold">Baseline Cluster</span>
-              </div>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-7 gap-3">
-            {heatmapData.map((data) => (
-              <div 
-                key={data.day}
-                className={`relative group p-4 rounded-xl border transition-all duration-500 flex flex-col items-center justify-center gap-2
-                  ${data.isPeak 
-                    ? 'bg-cyan-500/10 border-cyan-500/40' 
-                    : 'bg-white/2 border-white/5 hover:border-white/20'
-                  }`}
-              >
-                <span className="text-[10px] font-mono text-gray-500">DAY {data.day.toString().padStart(2, '0')}</span>
-                <div className="relative">
-                  {data.isPeak && <Sparkles className="absolute -top-4 -right-4 w-3 h-3 text-cyan-400 animate-pulse" />}
-                  <span className={`text-xl font-black ${data.isPeak ? 'text-white' : 'text-gray-600'}`}>{data.score}%</span>
-                </div>
-                <p className={`text-[8px] font-bold uppercase tracking-tighter ${data.isPeak ? 'text-cyan-400' : 'text-gray-700'}`}>
-                  {data.isPeak ? 'Optimum Sync' : 'Low Velocity'}
-                </p>
-
-                {/* Hover Tooltip - Detail */}
-                <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-32 p-2 bg-black border border-white/10 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-20 shadow-2xl">
-                  <p className="text-[8px] text-gray-400 uppercase mb-1">Historical Peak</p>
-                  <p className="text-[10px] font-bold">Engagement Score: {data.score}</p>
-                  <p className="text-[10px] font-bold">Sample Confidence: 89%</p>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center pt-6 border-t border-white/5">
-            <div className="space-y-2">
-              <h4 className="text-sm font-bold flex items-center gap-2">
-                <Target className="w-4 h-4 text-cyan-400" /> Distribution Logic
-              </h4>
-              <p className="text-xs text-gray-500 leading-relaxed">
-                The heatmap identifies temporal clusters where your specific audience segment exhibits maximum retention. 
-                Allocating <span className="text-white font-bold underline decoration-cyan-500">High-Density formats (Reels)</span> to 
-                <span className="text-cyan-400"> Peak Clusters</span> is recommended to maximize algorithmic discovery.
-              </p>
-            </div>
-            <div className="flex flex-col items-center justify-center p-4 bg-white/5 rounded-2xl border border-white/10">
-              <span className="text-[10px] text-gray-500 uppercase font-black tracking-[0.2em] mb-2">Total System Confidence</span>
-              <div className="flex items-center gap-4">
-                <span className="text-4xl font-black text-cyan-400">92%</span>
-                <div className="w-px h-8 bg-white/10" />
-                <div className="text-[10px] text-gray-500">
-                  <p>Based on 42,000</p>
-                  <p>Analyzed Signals</p>
-                </div>
-              </div>
+            <div className="flex items-center gap-4">
+               <div className="flex items-center gap-1.5 px-3 py-1.5 bg-green-500/10 border border-green-500/20 rounded-lg">
+                  <CheckCircle2 className="w-3.5 h-3.5 text-green-400" />
+                  <span className="text-[10px] text-green-400 font-black">STREAK: 4 DAYS</span>
+               </div>
+               <div className="flex items-center gap-4 text-[10px] font-bold text-gray-500 uppercase tracking-widest">
+                  <span className="flex items-center gap-1.5"><div className="w-2.5 h-2.5 rounded-sm bg-cyan-500" /> Peak</span>
+                  <span className="flex items-center gap-1.5"><div className="w-2.5 h-2.5 rounded-sm bg-white/10" /> Base</span>
+               </div>
             </div>
           </div>
 
-          <p className="text-[9px] text-gray-700 font-bold uppercase tracking-widest text-center pt-4">
-            This plan is based on historical data and may change as platform trends evolve. No virality is guaranteed.
-          </p>
+          <div className="p-8">
+            <div className="grid grid-cols-7 gap-2">
+              {days.map(d => (
+                <div key={d} className="text-center text-[9px] font-black text-gray-600 tracking-widest mb-2 uppercase">
+                  {d}
+                </div>
+              ))}
+              
+              {heatmapData.map((data) => (
+                <div 
+                  key={data.day}
+                  className={`group relative aspect-square rounded-xl border flex flex-col items-center justify-center transition-all duration-300
+                    ${data.isPeak 
+                      ? 'bg-cyan-500/20 border-cyan-500/40 hover:border-cyan-300 cursor-help' 
+                      : 'bg-white/[0.02] border-white/5 hover:border-white/20'
+                    }
+                    ${data.isComplete ? 'ring-1 ring-green-500/50' : ''}
+                  `}
+                >
+                  <span className="absolute top-1.5 left-2 text-[8px] font-mono text-gray-600">D{data.day}</span>
+                  
+                  {data.isComplete ? (
+                    <CheckCircle2 className="w-5 h-5 text-green-500/80 mb-1" />
+                  ) : data.isPeak ? (
+                    <Sparkles className="w-5 h-5 text-cyan-400/80 mb-1 animate-pulse" />
+                  ) : (
+                    <Circle className="w-4 h-4 text-gray-800 mb-1" />
+                  )}
+
+                  <span className={`text-xs font-black ${data.isPeak ? 'text-cyan-400' : 'text-gray-700'}`}>
+                    {data.score}%
+                  </span>
+
+                  {/* Enhanced Tooltip */}
+                  <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-40 p-3 bg-black/95 backdrop-blur-md rounded-xl border border-white/10 opacity-0 group-hover:opacity-100 transition-all pointer-events-none z-50 shadow-2xl">
+                    <div className="flex justify-between items-center mb-2 border-b border-white/10 pb-1">
+                      <span className="text-[8px] font-black text-gray-500">DAY {data.day}</span>
+                      <span className={`text-[8px] font-black ${data.isPeak ? 'text-cyan-400' : 'text-gray-500'}`}>{data.isPeak ? 'PEAK ENGAGEMENT' : 'BASELINE'}</span>
+                    </div>
+                    <p className="text-[10px] text-white font-bold">Prob. Yield: {data.score}%</p>
+                    <p className="text-[9px] text-gray-500 mt-1 leading-tight">Recommendation: {data.isPeak ? 'Deploy high-velocity Short-form' : 'Static community update'}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <div className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6">
+               <div className="p-4 bg-white/5 rounded-2xl border border-white/10 space-y-2">
+                  <div className="flex items-center gap-2">
+                    <div className="w-1.5 h-6 bg-cyan-500 rounded-full" />
+                    <h4 className="text-xs font-bold uppercase tracking-widest">Temporal Focus</h4>
+                  </div>
+                  <p className="text-[11px] text-gray-500 leading-relaxed">
+                    Allocating high-effort production to <span className="text-cyan-400 font-bold">Tuesday, Thursday, and Sunday</span> maximizes organic discovery by 14.2%.
+                  </p>
+               </div>
+               <div className="p-4 bg-white/5 rounded-2xl border border-white/10 space-y-2">
+                  <div className="flex items-center gap-2">
+                    <div className="w-1.5 h-6 bg-purple-500 rounded-full" />
+                    <h4 className="text-xs font-bold uppercase tracking-widest">Streak Bonus</h4>
+                  </div>
+                  <p className="text-[11px] text-gray-500 leading-relaxed">
+                    Maintaining a 7-day consistency streak triggers algorithmic "Loyalty" nodes, increasing profile visit probability.
+                  </p>
+               </div>
+               <div className="p-4 bg-white/5 rounded-2xl border border-white/10 flex flex-col items-center justify-center text-center">
+                  <p className="text-[9px] text-gray-600 font-black uppercase tracking-widest mb-1">Total System Confidence</p>
+                  <p className="text-3xl font-black text-cyan-400">92%</p>
+                  <div className="flex gap-1 mt-2">
+                    {[1,2,3,4,5].map(i => <div key={i} className="w-1 h-1 bg-cyan-500 rounded-full shadow-[0_0_5px_rgba(34,211,238,0.5)]" />)}
+                  </div>
+               </div>
+            </div>
+          </div>
         </GlassCard>
       </section>
     </div>
